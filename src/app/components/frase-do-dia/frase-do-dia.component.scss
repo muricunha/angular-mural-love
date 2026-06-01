@@ -1,0 +1,233 @@
+.frase-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px 56px;
+  position: relative;
+  z-index: 2;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+}
+
+.frase-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 36px;
+}
+
+.frase-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.frase-data {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--cream-muted);
+}
+
+// ─── ENVELOPE ───────────────────────────────
+
+.envelope-wrapper {
+  width: 100%;
+  max-width: 480px;
+  perspective: 1000px;
+}
+
+.envelope {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  padding: 0;
+
+  &:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+
+    .envelope-flap {
+      border-color: var(--gold);
+    }
+  }
+
+  &.animando {
+    transform: scale(0.97);
+  }
+}
+
+.envelope-flap {
+  width: 100%;
+  height: 0;
+  border-left: 240px solid transparent;
+  border-right: 240px solid transparent;
+  border-top: 80px solid var(--bg-accent);
+  border-top-color: var(--bg-accent);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: -240px;
+    border-left: 240px solid transparent;
+    border-right: 240px solid transparent;
+    border-top: 80px solid var(--gold-dim);
+    opacity: 0.3;
+  }
+}
+
+.envelope-body {
+  padding: 36px 32px 40px;
+  background: var(--bg-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.envelope-icon {
+  color: var(--gold-dim);
+  transition: color 0.3s ease;
+
+  .envelope:hover & {
+    color: var(--gold);
+  }
+}
+
+.envelope-hint {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--cream-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.envelope-selo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-dim);
+  position: relative;
+
+  &::after {
+    content: '♥';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--gold-dim);
+  }
+}
+
+// ─── CARTA REVELADA ─────────────────────────
+
+.carta {
+  width: 100%;
+  background: var(--bg-accent);
+  border: 1px solid var(--gold-dim);
+  padding: 40px 36px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: cartaAbrir 0.6s var(--ease-smooth) forwards;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(201, 149, 74, 0.1);
+    pointer-events: none;
+  }
+}
+
+@keyframes cartaAbrir {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.carta-ornamento {
+  font-size: 18px;
+  color: var(--gold);
+  opacity: 0.6;
+  letter-spacing: 8px;
+}
+
+.carta-dia {
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.carta-texto {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--cream);
+  text-align: center;
+  line-height: 1.6;
+  border: none;
+  padding: 0;
+}
+
+.carta-assinatura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.carta-linha {
+  width: 40px;
+  height: 1px;
+  background: var(--gold-dim);
+}
+
+.carta-assinatura span {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+}
+
+// ─── RESPONSIVE ─────────────────────────────
+
+@media (max-width: 600px) {
+  .envelope-flap {
+    border-left-width: 50vw;
+    border-right-width: 50vw;
+  }
+}

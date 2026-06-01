@@ -1,0 +1,10 @@
+<div class="mural-wrapper">
+  <div class="mural-grid">
+    <app-polaroid
+      *ngFor="let foto of fotos; let i = index"
+      [foto]="foto"
+      [class.anim-delay]="true"
+      [style.animation-delay]="(i * 60) + 'ms'"
+    ></app-polaroid>
+  </div>
+</div>

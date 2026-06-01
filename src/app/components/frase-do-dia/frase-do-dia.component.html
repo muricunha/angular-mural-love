@@ -1,0 +1,46 @@
+<section class="frase-section">
+
+  <div class="frase-header">
+    <span class="frase-label">Frase do dia</span>
+    <span class="frase-data">{{ dataFormatada }}</span>
+  </div>
+
+  <div class="envelope-wrapper" [class.revelada]="revelada">
+
+    <!-- Estado: ainda não revelado -->
+    <button
+      *ngIf="!revelada"
+      class="envelope"
+      (click)="revelar()"
+      [class.animando]="animando"
+      aria-label="Clique para revelar a frase do dia"
+    >
+      <div class="envelope-flap"></div>
+      <div class="envelope-body">
+        <div class="envelope-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="7" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1"/>
+            <path d="M2 9l14 10L30 9" stroke="currentColor" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <p class="envelope-hint">Toque para abrir<br>a mensagem de hoje</p>
+        <div class="envelope-selo"></div>
+      </div>
+    </button>
+
+    <!-- Estado: revelado -->
+    <div *ngIf="revelada" class="carta">
+      <div class="carta-ornamento">✦</div>
+      <p class="carta-dia">Dia {{ frase?.dia }}</p>
+      <blockquote class="carta-texto">
+        "{{ frase?.texto }}"
+      </blockquote>
+      <div class="carta-assinatura">
+        <div class="carta-linha"></div>
+        <span>Com amor ♥</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>

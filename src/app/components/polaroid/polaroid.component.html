@@ -1,0 +1,25 @@
+<div
+  class="polaroid"
+  [class.destaque]="foto.destaque"
+  [class.hover]="hover"
+  [style.--rot]="(foto.rotacao ?? 0) + 'deg'"
+  (mouseenter)="hover = true"
+  (mouseleave)="hover = false"
+>
+  <div class="polaroid-imagem">
+    <img
+      *ngIf="foto.src"
+      [src]="foto.src"
+      [alt]="foto.legenda"
+      loading="lazy"
+    />
+    <div *ngIf="!foto.src" class="polaroid-placeholder">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <rect x="2" y="4" width="20" height="16" rx="1"/>
+        <circle cx="12" cy="11" r="3"/>
+        <path d="M7 20v-1a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1" opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+  <p class="polaroid-legenda">{{ foto.legenda }}</p>
+</div>

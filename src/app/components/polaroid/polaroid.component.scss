@@ -1,0 +1,68 @@
+.polaroid {
+  background: #f5f0eb;
+  padding: 10px 10px 36px;
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.4),
+    0 8px 24px rgba(0,0,0,0.3);
+  transform: rotate(var(--rot, 0deg));
+  transition:
+    transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.35s ease,
+    z-index 0s;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+
+  &.hover {
+    transform: rotate(0deg) scale(1.06) translateY(-8px);
+    box-shadow:
+      0 12px 32px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(201,149,74,0.3);
+    z-index: 20;
+  }
+
+  &.destaque {
+    padding: 12px 12px 44px;
+    .polaroid-legenda { font-size: 14px; }
+  }
+}
+
+.polaroid-imagem {
+  width: 100%;
+  padding-bottom: 100%;
+  background: #2e2440;
+  position: relative;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.polaroid-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(201, 149, 74, 0.3);
+}
+
+.polaroid-legenda {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-style: italic;
+  color: #5a4a3a;
+  text-align: center;
+  padding-top: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
